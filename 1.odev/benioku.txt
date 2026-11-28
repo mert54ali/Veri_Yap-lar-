@@ -1,1 +1,62 @@
+=============================================================
+            VERI YAPILARI 1. ODEV - BENIOKU
+=============================================================
 
+1. DERLEME VE CALISTIRMA
+------------------------
+Proje ana dizininde terminali acarak asagidaki komutu calistirabilirsiniz:
+
+    mingw32-make
+
+Sadece derleme yapmak icin:
+
+    mingw32-make derle
+
+Derleme sonucunda tum nesne dosyalari (./lib/*.o) "lib" klasorunde,
+calistirilabilir dosya (./bin/program.exe) ise "bin" klasorunde olusturulur.
+Program calistiginda "KonsolArayuz" sinifi araciligiyla ana dizindeki
+"matrisler.txt" dosyasini okur ve matrisleri ortalamalarina gore kucukten
+buyuge dogru tek yonlu bagil listeye (YoneticiListe) yerlestirir.
+
+
+2. MIMARI VE SINIF YAPISI
+-------------------------
+- Dugum          : Matris hucrelerindeki iki basamakli sayilari tutan dugum sinifi.
+- SatirListesi   : Kuyruk isaretcisi (son) ile O(1) ekleme, boyut onbellekleme (elemanSayisi)
+                   ve ozyinelemeli (recursive) bellek temizligi / toplam hesabi yapan satir sinifi.
+- Matris         : Kuyruk isaretcisi (sonSatir) ve satir sayisi onbelleklemesi (satirSayisi) ile
+                   satirlari yoneten, O(1) kare matris kontrolu ve satir/sutun/kosegen islemleri yapan sinif.
+- YoneticiListe  : Cift isaretci (Matris**) teknigiyle basa, araya ve sona sirali ekleme,
+                   one/arkaya ekleme, matris silme ve yeniden siralama yapan yonetici liste sinifi.
+- DosyaOkuyucu   : "matrisler.txt" dosyasini okuyup matrisleri yonetici listeye aktaran sinif.
+- RastgeleUretici: Fisher-Yates karistirma (shuffle) algoritmasiyla 10-99 arasi tekrarsiz
+                   sayilardan rastgele boyutta (2x2 - 5x5) yeni matris ureten sinif.
+- KonsolArayuz   : Kayan pencere (sayfaBasi) ile 5'li sayfalandirma, tablo cizimi ve switch-case
+                   tabanli ana menu / alt menu etkilesimlerini veri yapilarindan ayri yoneten sinif.
+
+
+3. ANA MENU TUS TAKIMI
+----------------------
+- [W] Geri        : Secili (aktif) matrisi ve kayan pencereyi bir onceki dugume kaydirir.
+- [S] Ileri       : Secili (aktif) matrisi ve kayan pencereyi bir sonraki dugume kaydirir.
+- [Q] One Ekle    : Aktif matrisin hemen oncesine Fisher-Yates ile uretilen yeni bir matris ekler.
+- [E] Arkaya Ekle : Aktif matrisin hemen sonrasina Fisher-Yates ile uretilen yeni bir matris ekler.
+- [F] Icine Gir   : Onbelleklenmis boyutlar (satirSayisi == ilkSatir->elemanSayisi) uzerinden
+                    kare matris kontrolu yapar. Kare degilse
+                    "Hata: Kare matris degildir, baska bir islem yapilamaz!" uyarisi vererek
+                    alt menuye girisi engeller. Kare matris ise alt menuyu acar.
+- [X] Cikis       : Tum dinamik bellegi temizleyerek programdan cikar.
+
+
+4. ALT MENU (F TUSU) TUS TAKIMI
+-------------------------------
+- [C] Satir Sil       : Aktif matristen rastgele bir satiri (SatirListesi) bagil listeden koparip siler.
+- [Z] Sutun Sil       : Aktif matrisin tum satirlarindan rastgele secilen sutundaki dugumleri siler.
+- [V] Degistir        : Kare matris kontrolu yapar ve ana/yedek kosegen elemanlarini yer degistirir.
+- [X] Ana Menuye Don  : Alt menuden cikar, YoneticiListe icindeki matrisleri guncel ortalamalarina
+                        gore kucukten buyuge yeniden siralar ve kayan pencereyi (sayfaBasi) esitler.
+
+Not: Satir veya sutun silme islemleri sonucunda aktif matriste hic eleman kalmazsa,
+ilgili matris dugumu cift isaretci teknigiyle YoneticiListe icinden tamamen silinir,
+bellegi temizlenir, aktifMatris ve sayfaBasi isaretcileri guvenli konuma esitlenir
+ve otomatik olarak ana menuye donulur.
